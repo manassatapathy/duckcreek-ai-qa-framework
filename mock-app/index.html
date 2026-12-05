@@ -1,79 +1,686 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Duck Creek Policy - Mock</title>
+    <meta charset="UTF-8" />
+    <title>Duck Creek PolicyCenter - Mock</title>
     <style>
-      body {
-        font-family: Arial;
-        background: #f2f2f2;
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
       }
-      .box {
+      body {
+        background: #eef2f7;
+        min-height: 100vh;
+      }
+      .header {
+        background: #0b2a4a;
+        color: white;
+        padding: 14px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .header b {
+        font-size: 20px;
+      }
+      .header span {
+        font-size: 13px;
+        opacity: 0.8;
+      }
+      .logoutBtn {
+        background: #e63946;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .logoutBtn:hover {
+        background: #c1121f;
+      }
+      .container {
+        max-width: 850px;
+        margin: 25px auto;
+        padding: 0 15px;
+      }
+      .card {
         background: white;
-        width: 600px;
-        margin: 40px auto;
-        padding: 25px;
-        border-radius: 8px;
-        box-shadow: 0 0 10px #ccc;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+      }
+      h2 {
+        color: #0b2a4a;
+        margin-bottom: 5px;
+      }
+      .subtitle {
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin-top: 14px;
+        color: #333;
       }
       input,
       select {
         width: 100%;
-        padding: 10px;
-        margin: 8px 0;
+        padding: 11px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-top: 5px;
+        font-size: 14px;
+        outline: none;
       }
-      button {
+      input:focus,
+      select:focus {
+        border-color: #0056b3;
+      }
+      input[readonly] {
+        background: #f5f5f5;
+        color: #555;
+      }
+      .row {
+        display: flex;
+        gap: 15px;
+      }
+      .row > div {
+        flex: 1;
+      }
+      .btn {
+        padding: 13px 28px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      .btn-blue {
         background: #0056b3;
         color: white;
-        padding: 12px;
-        width: 100%;
-        border: none;
-        font-size: 16px;
       }
-      #msg {
+      .btn-blue:hover {
+        background: #004494;
+      }
+      .btn-green {
+        background: #2a9d8f;
+        color: white;
+      }
+      .btn-grey {
+        background: #6c757d;
+        color: white;
+      }
+      .btn-outline {
+        background: white;
+        color: #0056b3;
+        border: 2px solid #0056b3;
+      }
+      .error {
+        color: #d90429;
+        background: #ffe5e5;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: 600;
         margin-top: 15px;
-        font-weight: bold;
+        font-size: 14px;
+      }
+      .success {
+        color: #0a7a42;
+        background: #e6ffef;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: 600;
+        margin-top: 15px;
+        font-size: 14px;
+      }
+      .hidden {
+        display: none;
+      }
+      .infoBox {
+        background: #e7f0ff;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        margin-top: 15px;
+        color: #0b2a4a;
+      }
+      /* TOGGLE / STEPPER */
+      .stepper {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        background: #f8f9fa;
+        padding: 6px;
+        border-radius: 30px;
+        border: 1px solid #ddd;
+      }
+      .step {
+        flex: 1;
+        text-align: center;
+        padding: 10px 5px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        color: #666;
+      }
+      .step.active {
+        background: #0056b3;
+        color: white;
+      }
+      .step.done {
+        background: #d4edda;
+        color: #0a7a42;
+      }
+      .step:hover {
+        opacity: 0.85;
+      }
+      .navRow {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      .checkRow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 10px;
+        border: 1px solid #eee;
+      }
+      .checkRow input {
+        width: auto;
+        margin: 0;
+      }
+      .checkRow label {
+        margin: 0;
+        font-weight: 500;
+      }
+      .priceBox {
+        background: #e6ffef;
+        border: 2px dashed #2a9d8f;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        margin-top: 20px;
+      }
+      .priceBox h1 {
+        color: #0a7a42;
+        font-size: 36px;
       }
     </style>
   </head>
   <body>
-    <div class="box">
-      <h2>Duck Creek Policy - New Business</h2>
-      <label>Policy Number</label
-      ><input id="policyNo" value="POL-1001" readonly />
-      <label>Named Insured</label
-      ><input id="insured" placeholder="Enter Name" value="Ramesh Kumar" />
-      <label>Coverage Limit ($)</label
-      ><select id="coverage">
-        <option>100000</option>
-        <option>200000</option>
-      </select>
-      <label>Effective Date</label
-      ><input id="effDate" type="date" value="2026-12-10" />
-      <label>Premium ($)</label><input id="premium" readonly value="1000" />
-      <p id="msg"></p>
-      <button id="calculateBtn">Calculate Premium</button>
-      <button id="issueBtn">Issue Policy</button>
+    <div class="header">
+      <div><b>🦆 Duck Creek</b> <span> | PolicyCenter - Mock</span></div>
+      <div id="headerUser" class="hidden">
+        <span>Welcome, <b id="headerName">admin</b></span>
+        &nbsp;&nbsp;<button class="logoutBtn" id="logoutBtnTop">
+          Logout ⏻
+        </button>
+      </div>
     </div>
+
+    <div class="container">
+      <!-- ============ 1. LOGIN PAGE ============ -->
+      <div class="card" id="loginPage">
+        <h2>Welcome Back 👋</h2>
+        <p class="subtitle">Login to Duck Creek PolicyCenter to continue</p>
+        <label>Username *</label>
+        <input id="username" placeholder="Try: admin" />
+        <label>Password *</label>
+        <input id="password" type="password" placeholder="Try: admin123" />
+        <p id="loginMsg" class="hidden"></p>
+        <button class="btn btn-blue" id="loginBtn" style="width: 100%">
+          Login →
+        </button>
+        <div class="infoBox">
+          <b>💡 Demo:</b> Valid: <b>admin / admin123</b> | Invalid:
+          <b>admin / wrong123</b>
+        </div>
+      </div>
+
+      <!-- ============ AFTER LOGIN - MAIN WRAPPER ============ -->
+      <div id="mainApp" class="hidden">
+        <!-- TOGGLE LINE - Click karke kahi bhi jao -->
+        <div class="stepper" id="stepper">
+          <div class="step active" id="stepAccount" data-target="accountPage">
+            1. Account
+          </div>
+          <div class="step" id="stepPolicyInfo" data-target="policyInfoPage">
+            2. Policy Info
+          </div>
+          <div class="step" id="stepCoverage" data-target="coveragePage">
+            3. Coverage
+          </div>
+          <div class="step" id="stepPricing" data-target="pricingPage">
+            4. Pricing
+          </div>
+        </div>
+
+        <!-- ============ 2. ACCOUNT PAGE ============ -->
+        <div class="card" id="accountPage">
+          <h2>Account - Policy Holder</h2>
+          <p class="subtitle">
+            Enter Policy Holder details. Policy No: <b>POL-1001</b>
+          </p>
+
+          <label>Policy Holder Name *</label>
+          <input
+            id="holderName"
+            value="Ramesh Kumar"
+            placeholder="Ex: Ramesh Kumar"
+          />
+
+          <label>Address *</label>
+          <input
+            id="address"
+            value="123 MG Road, Bhubaneswar"
+            placeholder="Street Address"
+          />
+
+          <div class="row">
+            <div>
+              <label>State *</label>
+              <select id="state">
+                <option>Odisha</option>
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+                <option>Delhi</option>
+                <option>Texas</option>
+              </select>
+            </div>
+            <div>
+              <label>Pincode *</label
+              ><input id="pincode" value="751001" placeholder="Ex: 751001" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Mobile *</label
+              ><input
+                id="mobile"
+                value="9876543210"
+                placeholder="10 digit mobile"
+              />
+            </div>
+            <div>
+              <label>Business Email *</label
+              ><input
+                id="businessEmail"
+                value="ramesh@business.com"
+                placeholder="name@company.com"
+              />
+            </div>
+          </div>
+
+          <p id="accountMsg" class="hidden"></p>
+
+          <div class="navRow">
+            <button class="btn btn-outline" id="verifyAddressBtn">
+              ✓ Verify Address
+            </button>
+            <button class="btn btn-blue" id="accountNextBtn">Next →</button>
+          </div>
+        </div>
+
+        <!-- ============ 3. POLICY INFO PAGE ============ -->
+        <div class="card hidden" id="policyInfoPage">
+          <h2>Policy Info</h2>
+          <p class="subtitle">Classification & Line of Business</p>
+
+          <div class="row">
+            <div>
+              <label>SIC Code *</label>
+              <select id="sicCode">
+                <option value="">-- Select SIC --</option>
+                <option>7372 - Prepackaged Software</option>
+                <option>5812 - Eating Places</option>
+                <option>6512 - Real Estate Operators</option>
+                <option>8011 - Offices of Physicians</option>
+                <option>8711 - Engineering Services</option>
+              </select>
+            </div>
+            <div>
+              <label>NIC Code *</label>
+              <select id="nicCode">
+                <option value="">-- Select NIC --</option>
+                <option>6201 - Computer Programming</option>
+                <option>5610 - Restaurants</option>
+                <option>6810 - Real Estate</option>
+                <option>8620 - Medical Practice</option>
+                <option>7110 - Architectural & Engineering</option>
+              </select>
+            </div>
+          </div>
+
+          <label>LOB (Line Of Business) *</label>
+          <select id="lob">
+            <option value="">-- Select LOB --</option>
+            <option>General Liability</option>
+            <option>Commercial Property</option>
+            <option>EPLI</option>
+            <option>Cyber Security</option>
+            <option>Proffessional Liability</option>
+            <option>D&O</option>
+          </select>
+
+          <label>Effective Date *</label>
+          <input id="effDate" type="date" value="2026-12-10" />
+
+          <p id="policyInfoMsg" class="hidden"></p>
+
+          <div class="navRow">
+            <button class="btn btn-blue" id="policyPrevBtn">← Previous</button>
+            <button class="btn btn-blue" id="policyNextBtn">Next →</button>
+          </div>
+        </div>
+
+        <!-- ============ 4. POLICY COVERAGE PAGE ============ -->
+        <div class="card hidden" id="coveragePage">
+          <h2>Policy Coverage</h2>
+          <p class="subtitle">
+            Select Coverages for <b id="coverageLobLabel">General Liability</b>
+          </p>
+
+          <div class="checkRow">
+            <input type="checkbox" id="covCGL" checked /><label for="covCGL"
+              >CGL - Commercial General Liability</label
+            >
+          </div>
+          <div class="checkRow">
+            <input type="checkbox" id="covAircraft" /><label for="covAircraft"
+              >Unnamed Aircraft</label
+            >
+          </div>
+          <div class="checkRow">
+            <input type="checkbox" id="covRailroad" /><label for="covRailroad"
+              >Railroad Protective</label
+            >
+          </div>
+          <div class="checkRow">
+            <input type="checkbox" id="covEarthquake" /><label
+              for="covEarthquake"
+              >Earthquake</label
+            >
+          </div>
+          <div class="checkRow">
+            <input type="checkbox" id="covFlood" /><label for="covFlood"
+              >Flood</label
+            >
+          </div>
+
+          <label>Coverage Limit ($)</label>
+          <select id="coverage">
+            <option value="100000">100,000</option>
+            <option value="200000">200,000</option>
+          </select>
+
+          <p id="coverageMsg" class="hidden"></p>
+
+          <div class="navRow">
+            <button class="btn btn-blue" id="coveragePrevBtn">
+              ← Previous
+            </button>
+            <button class="btn btn-blue" id="coverageNextBtn">Next →</button>
+          </div>
+        </div>
+
+        <!-- ============ 5. PRICING PAGE ============ -->
+        <div class="card hidden" id="pricingPage">
+          <h2>Pricing & Rating</h2>
+          <p class="subtitle">
+            Final Premium for <b id="pricingSummary">Ramesh Kumar - POL-1001</b>
+          </p>
+
+          <div class="priceBox">
+            <div style="font-size: 13px; color: #555">TOTAL PREMIUM</div>
+            <h1 id="premium">$1000</h1>
+            <div style="margin-top: 5px">
+              <b>Rating: </b
+              ><span id="ratingLabel" style="color: #0a7a42"
+                >A - Excellent</span
+              >
+            </div>
+            <div
+              style="font-size: 12px; color: #666; margin-top: 8px"
+              id="pricingBreakup"
+            >
+              Base: $1000 + Earthquake: $0 + Flood: $0 = $1000
+            </div>
+          </div>
+
+          <p id="pricingMsg" class="hidden"></p>
+
+          <div class="navRow">
+            <button class="btn btn-blue" id="pricingPrevBtn">← Previous</button>
+            <button class="btn btn-green" id="issueBtn">Issue Policy ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
-      document.getElementById("calculateBtn").onclick = () => {
-        let cov = document.getElementById("coverage").value;
-        let prem = cov == 200000 ? 1150 : 1000;
-        document.getElementById("premium").value = prem;
-        document.getElementById("msg").innerText =
-          "Premium Calculated: $" + prem;
+      const users = { admin: "admin123", testuser: "test123" };
+      function showMsg(el, text, isError) {
+        el.innerText = text;
+        el.className = isError ? "error" : "success";
+        el.classList.remove("hidden");
+      }
+      function hideMsg(el) {
+        el.classList.add("hidden");
+      }
+
+      // ===== PAGE NAVIGATION + TOGGLE =====
+      const pages = [
+        "accountPage",
+        "policyInfoPage",
+        "coveragePage",
+        "pricingPage",
+      ];
+      const steps = [
+        "stepAccount",
+        "stepPolicyInfo",
+        "stepCoverage",
+        "stepPricing",
+      ];
+      function goToPage(targetId) {
+        pages.forEach((p) =>
+          document.getElementById(p).classList.add("hidden"),
+        );
+        document.getElementById(targetId).classList.remove("hidden");
+        // Stepper update
+        let idx = pages.indexOf(targetId);
+        steps.forEach((s, i) => {
+          let el = document.getElementById(s);
+          el.classList.remove("active", "done");
+          if (i === idx) el.classList.add("active");
+          if (i < idx) el.classList.add("done");
+        });
+        // LOB label update
+        let lob = document.getElementById("lob").value || "General Liability";
+        document.getElementById("coverageLobLabel").innerText = lob;
+        // Pricing recalculate on entering pricing
+        if (targetId === "pricingPage") calculatePricing();
+      }
+      // Toggle click se bhi jao
+      document.querySelectorAll(".step").forEach((s) => {
+        s.onclick = () => goToPage(s.getAttribute("data-target"));
+      });
+
+      // ===== LOGIN / LOGOUT =====
+      function doLogin() {
+        let u = document.getElementById("username").value.trim();
+        let p = document.getElementById("password").value.trim();
+        let msgEl = document.getElementById("loginMsg");
+        if (!u || !p) {
+          showMsg(msgEl, "Error: Username & Password are required", true);
+          return;
+        }
+        if (users[u] === p) {
+          localStorage.setItem("token", "dummy-jwt-token-123");
+          localStorage.setItem("loggedUser", u);
+          document.getElementById("loginPage").classList.add("hidden");
+          document.getElementById("mainApp").classList.remove("hidden");
+          document.getElementById("headerUser").classList.remove("hidden");
+          document.getElementById("headerName").innerText = u;
+          hideMsg(msgEl);
+          goToPage("accountPage");
+        } else {
+          showMsg(msgEl, "Error: Invalid Credentials - Please try again", true);
+        }
+      }
+      function doLogout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("loggedUser");
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("headerUser").classList.add("hidden");
+        document.getElementById("loginPage").classList.remove("hidden");
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        hideMsg(document.getElementById("loginMsg"));
+      }
+      document.getElementById("loginBtn").onclick = doLogin;
+      document.getElementById("logoutBtnTop").onclick = doLogout;
+      document.getElementById("password").addEventListener("keyup", (e) => {
+        if (e.key === "Enter") doLogin();
+      });
+
+      // ===== ACCOUNT PAGE =====
+      document.getElementById("verifyAddressBtn").onclick = () => {
+        let addr = document.getElementById("address").value.trim();
+        let pin = document.getElementById("pincode").value.trim();
+        let msg = document.getElementById("accountMsg");
+        if (!addr || pin.length !== 6) {
+          showMsg(msg, "Error: Valid Address & 6-digit Pincode required", true);
+          return;
+        }
+        showMsg(
+          msg,
+          "Address Verified Successfully ✓ - " + addr + ", Pincode: " + pin,
+          false,
+        );
       };
+      document.getElementById("accountNextBtn").onclick = () => {
+        let name = document.getElementById("holderName").value.trim();
+        let email = document.getElementById("businessEmail").value.trim();
+        let mobile = document.getElementById("mobile").value.trim();
+        let msg = document.getElementById("accountMsg");
+        if (!name) {
+          showMsg(msg, "Error: Policy Holder Name is required", true);
+          return;
+        }
+        if (!email.includes("@")) {
+          showMsg(msg, "Error: Invalid Business Email Format", true);
+          return;
+        }
+        if (mobile.length !== 10) {
+          showMsg(msg, "Error: Mobile must be 10 digits", true);
+          return;
+        }
+        goToPage("policyInfoPage");
+      };
+
+      // ===== POLICY INFO PAGE =====
+      document.getElementById("policyPrevBtn").onclick = () =>
+        goToPage("accountPage");
+      document.getElementById("policyNextBtn").onclick = () => {
+        let sic = document.getElementById("sicCode").value;
+        let nic = document.getElementById("nicCode").value;
+        let lob = document.getElementById("lob").value;
+        let msg = document.getElementById("policyInfoMsg");
+        if (!sic) {
+          showMsg(msg, "Error: SIC Code is required", true);
+          return;
+        }
+        if (!nic) {
+          showMsg(msg, "Error: NIC Code is required", true);
+          return;
+        }
+        if (!lob) {
+          showMsg(msg, "Error: LOB (Line Of Business) is required", true);
+          return;
+        }
+        goToPage("coveragePage");
+      };
+
+      // ===== COVERAGE PAGE =====
+      document.getElementById("coveragePrevBtn").onclick = () =>
+        goToPage("policyInfoPage");
+      document.getElementById("coverageNextBtn").onclick = () => {
+        if (
+          !document.getElementById("covCGL").checked &&
+          !document.getElementById("covAircraft").checked &&
+          !document.getElementById("covRailroad").checked &&
+          !document.getElementById("covEarthquake").checked &&
+          !document.getElementById("covFlood").checked
+        ) {
+          showMsg(
+            document.getElementById("coverageMsg"),
+            "Error: Select at least one Coverage",
+            true,
+          );
+          return;
+        }
+        goToPage("pricingPage");
+      };
+
+      // ===== PRICING PAGE =====
+      function calculatePricing() {
+        let cov = document.getElementById("coverage").value;
+        let base = cov == 200000 ? 1150 : 1000;
+        let eq = document.getElementById("covEarthquake").checked ? 200 : 0;
+        let flood = document.getElementById("covFlood").checked ? 150 : 0;
+        let aircraft = document.getElementById("covAircraft").checked ? 300 : 0;
+        let railroad = document.getElementById("covRailroad").checked ? 250 : 0;
+        let total = base + eq + flood + aircraft + railroad;
+        document.getElementById("premium").innerText = "$" + total;
+        document.getElementById("pricingBreakup").innerText =
+          `Base: $${base} + Earthquake: $${eq} + Flood: $${flood} + Aircraft: $${aircraft} + Railroad: $${railroad} = $${total}`;
+        let rating =
+          total <= 1150
+            ? "A - Excellent"
+            : total <= 1500
+              ? "B - Good"
+              : "C - Average";
+        document.getElementById("ratingLabel").innerText = rating;
+        let name =
+          document.getElementById("holderName").value || "Ramesh Kumar";
+        document.getElementById("pricingSummary").innerText =
+          name +
+          " - POL-1001 - " +
+          (document.getElementById("lob").value || "General Liability");
+      }
+      document.getElementById("pricingPrevBtn").onclick = () =>
+        goToPage("coveragePage");
       document.getElementById("issueBtn").onclick = () => {
         let date = document.getElementById("effDate").value;
         let today = new Date().toISOString().split("T")[0];
-        if (date < today) {
-          document.getElementById("msg").innerText =
-            "Error: Effective Date cannot be in past";
-          document.getElementById("msg").style.color = "red";
-        } else {
-          document.getElementById("msg").innerText =
-            "Policy Issued Successfully: POL-1001";
-          document.getElementById("msg").style.color = "green";
+        let msg = document.getElementById("pricingMsg");
+        if (!date) {
+          showMsg(msg, "Error: Effective Date is required", true);
+          return;
         }
+        if (date < today) {
+          showMsg(msg, "Error: Effective Date cannot be in past", true);
+          return;
+        }
+        showMsg(
+          msg,
+          "Policy Issued Successfully: POL-1001 - Premium: " +
+            document.getElementById("premium").innerText,
+          false,
+        );
       };
     </script>
   </body>

@@ -1,0 +1,15 @@
+{
+  "validUser": { "username": "admin", "password": "admin123" },
+  "invalidUser": { "username": "admin", "password": "wrong123" },
+  "policy": {
+    "policyNo": "POL-1001",
+    "insured": "Ramesh Kumar",
+    "email": "ramesh@test.com",
+    "coverage100k": "100000",
+    "coverage200k": "200000",
+    "expectedPremium100k": "1000",
+    "expectedPremium200k": "1150",
+    "validDate": "2026-12-10",
+    "pastDate": "2020-01-01"
+  }
+}

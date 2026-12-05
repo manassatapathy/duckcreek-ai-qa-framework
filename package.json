@@ -1,28 +1,14 @@
 {
   "name": "duckcreek-ai-qa-framework",
-  "version": "1.0.0",
-  "description": "> No Duck Creek App Needed. This framework uses a Mock Duck Creek Policy App to demonstrate End-to-End AI-driven Testing - From User Story to Verified Report.",
-  "main": "index.js",
-  "directories": {
-    "test": "tests"
-  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "serve": "npx serve mock-app -l 3000"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/manassatapathy/duckcreek-ai-qa-framework.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/manassatapathy/duckcreek-ai-qa-framework/issues"
-  },
-  "homepage": "https://github.com/manassatapathy/duckcreek-ai-qa-framework#readme",
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.44.0",
+    "allure-playwright": "^2.15.0"
   }
 }
