@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duck Creek Premium Verification Report</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #172b4d;
+        background: #f4f6f9;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 40px));
+        margin: 32px auto;
+      }
+
+      header,
+      section {
+        margin-bottom: 20px;
+        padding: 24px;
+        border: 1px solid #dfe3eb;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgb(23 43 77 / 6%);
+      }
+
+      h1,
+      h2 {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 8px;
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .muted,
+      .source {
+        color: #536581;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+
+      .metric {
+        padding: 16px;
+        border-radius: 8px;
+        background: #f4f6f9;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 1.5rem;
+      }
+
+      .pass-text {
+        color: #167447;
+      }
+
+      .chart-wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .chart {
+        display: grid;
+        width: 148px;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(#16834b 0 100%, #c83d42 100% 100%);
+      }
+
+      .chart span {
+        display: grid;
+        width: 96px;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .legend {
+        display: grid;
+        gap: 8px;
+      }
+
+      .legend span::before {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        margin-right: 8px;
+        border-radius: 2px;
+        content: "";
+      }
+
+      .legend .pass::before {
+        background: #16834b;
+      }
+
+      .legend .fail::before {
+        background: #c83d42;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border: 1px solid #dfe3eb;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f4f6f9;
+      }
+
+      .status {
+        color: #167447;
+        font-weight: 700;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          width: min(100% - 24px, 1120px);
+          margin: 12px auto;
+        }
+
+        header,
+        section {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Duck Creek Premium Verification Report</h1>
+        <p class="muted">
+          ADO Test Plan format · Coverage increase premium rule · Run date:
+          2026-12-05
+        </p>
+        <div class="summary" aria-label="Execution summary">
+          <div class="metric">Total tests<strong>1</strong></div>
+          <div class="metric">Passed<strong class="pass-text">1</strong></div>
+          <div class="metric">Failed<strong>0</strong></div>
+          <div class="metric">Skipped<strong>0</strong></div>
+        </div>
+      </header>
+
+      <section aria-labelledby="chart-title">
+        <h2 id="chart-title">Pass / Fail Chart</h2>
+        <div class="chart-wrap">
+          <div
+            class="chart"
+            role="img"
+            aria-label="Execution chart: 1 passed, 0 failed"
+          >
+            <span>1 / 1</span>
+          </div>
+          <div class="legend" aria-label="Chart legend">
+            <span class="pass">Passed: 1</span>
+            <span class="fail">Failed: 0</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="criteria-title">
+        <h2 id="criteria-title">Golden Rule / Acceptance Criteria</h2>
+        <p>
+          When coverage increases from $100,000 to $200,000, the premium must
+          increase by exactly 15%.
+        </p>
+        <p>
+          <strong>Verification:</strong> The mock app returned a base premium of
+          $1,000 for $100,000 coverage and $1,150 for $200,000 coverage. The
+          increase is $150, or 15%. <span class="status">Acceptance passed.</span>
+        </p>
+      </section>
+
+      <section aria-labelledby="plan-title">
+        <h2 id="plan-title">ADO Test Plan — Premium Coverage Rules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Test Case ID</th>
+                <th scope="col">Step</th>
+                <th scope="col">Action</th>
+                <th scope="col">Expected Result</th>
+                <th scope="col">Actual Result</th>
+                <th scope="col">Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3">TC_001</td>
+                <td>1</td>
+                <td>Open the mock policy app.</td>
+                <td>Policy screen loads successfully.</td>
+                <td>Policy screen loaded.</td>
+                <td class="status">Passed</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Select $100,000 coverage and calculate the premium.</td>
+                <td>Base premium is $1,000.</td>
+                <td>Premium was $1,000.</td>
+                <td class="status">Passed</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Select $200,000 coverage and calculate the premium.</td>
+                <td>Premium is exactly 15% above the base ($1,150).</td>
+                <td>Premium was $1,150; increase was 15%.</td>
+                <td class="status">Passed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="execution-title">
+        <h2 id="execution-title">Execution Evidence</h2>
+        <p>
+          Playwright JSON reporter run: <code>TC_001</code> passed; 1 expected,
+          0 unexpected, 0 skipped.
+        </p>
+        <p class="source">
+          No saved <code>Execution_Result.json</code> was present in the
+          workspace. Verification used a fresh Playwright run against the mock
+          app; no prior execution result was assumed.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

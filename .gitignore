@@ -1,0 +1,8 @@
+Doc.txt
+
+# Log and env Files
+*.log
+.env
+
+# Folder
+Reports/

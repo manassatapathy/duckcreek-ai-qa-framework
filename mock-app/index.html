@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Duck Creek Policy - Mock</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f2f2;
+      }
+      .box {
+        background: white;
+        width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px #ccc;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+      }
+      button {
+        background: #0056b3;
+        color: white;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        font-size: 16px;
+      }
+      #msg {
+        margin-top: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Duck Creek Policy - New Business</h2>
+      <label>Policy Number</label
+      ><input id="policyNo" value="POL-1001" readonly />
+      <label>Named Insured</label
+      ><input id="insured" placeholder="Enter Name" value="Ramesh Kumar" />
+      <label>Coverage Limit ($)</label
+      ><select id="coverage">
+        <option>100000</option>
+        <option>200000</option>
+      </select>
+      <label>Effective Date</label
+      ><input id="effDate" type="date" value="2026-12-10" />
+      <label>Premium ($)</label><input id="premium" readonly value="1000" />
+      <p id="msg"></p>
+      <button id="calculateBtn">Calculate Premium</button>
+      <button id="issueBtn">Issue Policy</button>
+    </div>
+    <script>
+      document.getElementById("calculateBtn").onclick = () => {
+        let cov = document.getElementById("coverage").value;
+        let prem = cov == 200000 ? 1150 : 1000;
+        document.getElementById("premium").value = prem;
+        document.getElementById("msg").innerText =
+          "Premium Calculated: $" + prem;
+      };
+      document.getElementById("issueBtn").onclick = () => {
+        let date = document.getElementById("effDate").value;
+        let today = new Date().toISOString().split("T")[0];
+        if (date < today) {
+          document.getElementById("msg").innerText =
+            "Error: Effective Date cannot be in past";
+          document.getElementById("msg").style.color = "red";
+        } else {
+          document.getElementById("msg").innerText =
+            "Policy Issued Successfully: POL-1001";
+          document.getElementById("msg").style.color = "green";
+        }
+      };
+    </script>
+  </body>
+</html>
